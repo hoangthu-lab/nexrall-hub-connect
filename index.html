@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HUB Connect — Mạng xã hội nội bộ V-HUB</title>
+  <meta name="description" content="HUB Connect — nền tảng mạng xã hội nội bộ và truyền thông doanh nghiệp của HUB (VTV): bảng tin, thông báo, danh bạ nhân viên, hoạt động, HUB Voice và thư viện tri thức.">
+  <meta name="google" content="notranslate">
+  <meta name="theme-color" content="#E04A26">
+  <meta property="og:title" content="HUB Connect — Mạng xã hội nội bộ V-HUB">
+  <meta property="og:description" content="Không gian làm việc và kết nối trực tuyến của nhân viên HUB: bảng tin, thông báo, danh bạ, hoạt động, HUB Voice và tri thức nội bộ.">
+  <meta property="og:image" content="https://pub-84c3902526ad4c82b488275b43b39e3a.r2.dev/agent-assets/fbf3d1a0-1002-4d27-a2f0-fe51000dc65a/7087aa0f-30ff-403f-a18b-45c32cc578ec.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="https://pub-84c3902526ad4c82b488275b43b39e3a.r2.dev/agent-assets/fbf3d1a0-1002-4d27-a2f0-fe51000dc65a/7087aa0f-30ff-403f-a18b-45c32cc578ec.png">
+  <link rel="stylesheet" href="/__nexrall/cdn/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="/__nexrall/cdn/chartjs/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div id="app-loading" class="app-loading">
+    <div class="spinner"></div>
+    <p>Đang tải HUB Connect…</p>
+  </div>
+
+  <!-- ================= LOGIN ================= -->
+  <section id="login-screen" class="login-screen hidden">
+    <div class="login-art">
+      <div class="login-art-inner">
+        <img src="https://pub-84c3902526ad4c82b488275b43b39e3a.r2.dev/agent-assets/fbf3d1a0-1002-4d27-a2f0-fe51000dc65a/7087aa0f-30ff-403f-a18b-45c32cc578ec.png" alt="V-HUB logo" class="login-logo-lg">
+        <h1>HUB Connect</h1>
+        <p class="login-tagline">Mạng xã hội nội bộ &amp; truyền thông doanh nghiệp của HUB</p>
+        <ul class="login-benefits">
+          <li><i class="fa-solid fa-newspaper"></i> Bảng tin và thông báo nội bộ tập trung</li>
+          <li><i class="fa-solid fa-address-book"></i> Danh bạ nhân viên và sơ đồ tổ chức</li>
+          <li><i class="fa-solid fa-calendar-check"></i> Đăng ký hoạt động, sự kiện nội bộ</li>
+          <li><i class="fa-solid fa-note-sticky"></i> HUB Voice — dán ghi chú ẩn danh an toàn</li>
+        </ul>
+      </div>
+    </div>
+    <div class="login-panel">
+      <form id="login-form" class="login-card" autocomplete="on">
+        <div class="login-brand">
+          <img src="https://pub-84c3902526ad4c82b488275b43b39e3a.r2.dev/agent-assets/fbf3d1a0-1002-4d27-a2f0-fe51000dc65a/7087aa0f-30ff-403f-a18b-45c32cc578ec.png" alt="V-HUB logo" class="login-logo-sm">
+          <div>
+            <strong>HUB Connect</strong>
+            <span class="muted small">Value | Innovate | Trust</span>
+          </div>
+        </div>
+        <h2>Đăng nhập nội bộ</h2>
+        <p class="muted small">Chỉ tài khoản nhân viên HUB được cấp quyền mới có thể sử dụng hệ thống.</p>
+        <label class="field">
+          <span>Email công việc</span>
+          <input id="login-email" type="email" required autocomplete="username" value="admin@hub.vn" placeholder="ten@hub.vn">
+        </label>
+        <label class="field">
+          <span>Mật khẩu</span>
+          <input id="login-password" type="password" required autocomplete="current-password" value="Hub@2024" placeholder="••••••••">
+        </label>
+        <div id="login-error" class="error-text hidden" role="alert"></div>
+        <button id="login-submit" class="btn btn-primary btn-block" type="submit">
+          <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập
+        </button>
+        <div class="demo-box">
+          <strong>Tài khoản demo (mật khẩu: Hub@2024)</strong>
+          <button type="button" class="demo-account" data-email="admin@hub.vn">Super Admin — admin@hub.vn</button>
+          <button type="button" class="demo-account" data-email="comms@hub.vn">Truyền thông — comms@hub.vn</button>
+          <button type="button" class="demo-account" data-email="hr@hub.vn">Nhân sự — hr@hub.vn</button>
+          <button type="button" class="demo-account" data-email="an.nguyen@hub.vn">Nhân viên — an.nguyen@hub.vn</button>
+          <p class="muted tiny">Dữ liệu trong hệ thống là dữ liệu mẫu dùng để kiểm thử giao diện, không phải số liệu hoạt động thực tế của HUB.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= SHELL ================= -->
+  <div id="shell" class="shell hidden">
+    <div id="nav-backdrop" class="nav-backdrop"></div>
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <img src="https://pub-84c3902526ad4c82b488275b43b39e3a.r2.dev/agent-assets/fbf3d1a0-1002-4d27-a2f0-fe51000dc65a/7087aa0f-30ff-403f-a18b-45c32cc578ec.png" alt="V-HUB" class="brand-logo">
+        <span class="brand-text">HUB Connect</span>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="#/home" id="nav-home" class="nav-item" data-route="home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="#/about" id="nav-about" class="nav-item" data-route="about"><i class="fa-solid fa-circle-info"></i><span>About V-HUB</span></a>
+        <a href="#/newsfeed" id="nav-newsfeed" class="nav-item" data-route="newsfeed"><i class="fa-solid fa-newspaper"></i><span>Newsfeed</span></a>
+        <a href="#/announcements" id="nav-announcements" class="nav-item" data-route="announcements"><i class="fa-solid fa-bullhorn"></i><span>Announcements</span></a>
+        <a href="#/people" id="nav-people" class="nav-item" data-route="people"><i class="fa-solid fa-user-group"></i><span>HUB People</span></a>
+        <a href="#/activities" id="nav-activities" class="nav-item" data-route="activities"><i class="fa-solid fa-calendar-days"></i><span>HUB Activities</span></a>
+        <a href="#/voice" id="nav-voice" class="nav-item" data-route="voice"><i class="fa-solid fa-note-sticky"></i><span>HUB Voice</span></a>
+        <a href="#/knowledge" id="nav-knowledge" class="nav-item" data-route="knowledge"><i class="fa-solid fa-book-open"></i><span>HUB Knowledge</span></a>
+        <div class="nav-sep"></div>
+        <a href="#/notifications" id="nav-notifications" class="nav-item" data-route="notifications"><i class="fa-solid fa-bell"></i><span>Notifications</span><span id="nav-notif-count" class="nav-count hidden">0</span></a>
+        <a href="#/profile" id="nav-profile" class="nav-item" data-route="profile"><i class="fa-solid fa-circle-user"></i><span>My Profile</span></a>
+        <a href="#/admin" id="nav-admin" class="nav-item hidden" data-route="admin"><i class="fa-solid fa-shield-halved"></i><span>Admin Dashboard</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Thu gọn thanh điều hướng">
+          <i class="fa-solid fa-angles-left"></i><span>Thu gọn</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button id="mobile-menu" class="icon-btn mobile-only" aria-label="Mở menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <h2 id="page-title" class="page-title">Home</h2>
+        <div class="topbar-right">
+          <a href="#/notifications" id="notif-bell" class="icon-btn" aria-label="Thông báo">
+            <i class="fa-solid fa-bell"></i>
+            <span id="notif-badge" class="notif-badge hidden">0</span>
+          </a>
+          <a href="#/profile" class="user-chip" id="user-chip">
+            <span id="user-avatar"></span>
+            <span class="user-chip-text">
+              <strong id="user-name">—</strong>
+              <small id="user-role">—</small>
+            </span>
+          </a>
+          <button id="logout-btn" class="icon-btn" aria-label="Đăng xuất" title="Đăng xuất">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </header>
+      <main id="view" class="view">
+        <div class="skeleton-block">
+          <div class="skeleton skeleton-line w40"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
